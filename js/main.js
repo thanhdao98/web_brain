@@ -1,6 +1,7 @@
 /* main.js — Khởi động: tải dữ liệu rồi dựng các tab. */
 loadData().then(function(d){
-  DATA=d;if(d.i18n)Object.keys(d.i18n).forEach(function(k){TR[k]=d.i18n[k]});st=readStorage("wb_st",{});
+  DATA=d;if(d.__role==="guest"){renderGuestPage();return}   // mã khách: chỉ trang sự kiện, không dựng gì khác
+  if(d.i18n)Object.keys(d.i18n).forEach(function(k){TR[k]=d.i18n[k]});st=readStorage("wb_st",{});
   if(d.__ticks){st={};d.__ticks.forEach(function(id){st[id]=true});writeStorage("wb_st",st);writeStorage("wb_std",dayKey())}
   if(d.__live&&d.pain){var pm0=readStorage("wb_pain",{});d.pain.forEach(function(x){var kk=String(x.date).replace(/-0(\d)/g,"-$1");if(x.p!==""&&x.p!=null)pm0[kk]=+x.p});writeStorage("wb_pain",pm0)}
   if(d.__ideas){writeStorage("wb_qn",d.__ideas.map(function(x){return{id:x.id,t:x.text}}))}

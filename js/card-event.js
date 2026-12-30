@@ -16,7 +16,7 @@ function eventPageHtml(e){
     +'<header class="evh"><span class="evh-d" aria-hidden="true"><i>🏮</i><i>🌸</i><i>🏮</i></span>'+(e.kicker?'<div class="evh-k mono">'+escapeHtml(e.kicker)+' · '+escapeHtml(eventCountdown(e))+'</div>':'')
     +'<h1>'+escapeHtml(e.title)+'</h1><div class="evh-s">'+escapeHtml(eventRange(e))+(e.place?" · "+escapeHtml(e.place):"")+(e.tagline?" · "+escapeHtml(e.tagline):"")+'</div></header>'
     +'<div class="evg">'+days+'</div><div class="evg evg2">'+boxes+warm+'</div>'+(e.foot?'<footer class="evf">'+escapeHtml(e.foot)+'</footer>':'')+'</div>'}
-function closeEventPage(){var o=document.getElementById("ev");if(o)o.remove();document.body.style.overflow="";try{if(location.hash==="#ev")history.replaceState(null,"",location.pathname+location.search)}catch(x){}}
+function closeEventPage(){if(document.body.classList.contains("guest1"))return;var o=document.getElementById("ev");if(o)o.remove();document.body.style.overflow="";try{if(location.hash==="#ev")history.replaceState(null,"",location.pathname+location.search)}catch(x){}}
 function openEventPage(id){
   var e=activeEvents().filter(function(x){return x.id===id})[0];if(!e)return;closeEventPage();
   var o=document.createElement("div");o.id="ev";o.className="ev";o.innerHTML=eventPageHtml(e);document.body.appendChild(o);document.body.style.overflow="hidden";
@@ -30,3 +30,9 @@ document.addEventListener("click",function(x){var b=x.target.closest&&x.target.c
 document.addEventListener("keydown",function(x){if(x.key==="Escape")closeEventPage()});
 (function(){var rt=renderTodayTab;renderTodayTab=function(){rt.apply(this,arguments);drawEventBanner()}})();   // vẽ lại thẻ mỗi khi tab Hôm nay dựng lại
 function openEventFromHash(){if(location.hash==="#ev"){var L=activeEvents();if(L.length)openEventPage(L[0].id)}}
+/* Mã khách (bạn bè): web chỉ hiện sự kiện. 1 sự kiện → mở thẳng; nhiều → danh sách thẻ; không có → báo chưa có. */
+function renderGuestPage(){
+  document.body.classList.add("guest");var L=activeEvents(),b=document.body;
+  if(!L.length){b.insertAdjacentHTML("beforeend",'<div class="evg0"><i aria-hidden="true">🏮</i><b>Chưa có sự kiện nào</b><span>Khi có sự kiện mới, trang này sẽ tự hiện.</span></div>');return}
+  if(L.length===1){b.classList.add("guest1");openEventPage(L[0].id);return}
+  b.insertAdjacentHTML("beforeend",'<div id="evbw" class="evl">'+L.map(eventBannerHtml).join("")+'</div>')}

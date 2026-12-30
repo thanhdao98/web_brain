@@ -2,7 +2,7 @@
 /* trộn dữ liệu cuộc sống từ Brain API lên bản nền (real.json trên máy, hoặc demo.json trên bản công khai) */
 function dataFingerprint(o){return JSON.stringify([o.deadlines,o.urgent,o.timeline,o.docs,o.workweek,o.goals,o.tasks,(o.learn||{}).week])}
 function mergeApiData(b,j){var d=JSON.parse(JSON.stringify(b));
-  ["deadlines","tasks","urgent","timeline","docs","workweek","goals","notes","pain"].forEach(function(k){if(j[k]!==undefined)d[k]=j[k]});
+  ["deadlines","tasks","urgent","timeline","docs","workweek","goals","notes","pain","events"].forEach(function(k){if(j[k]!==undefined)d[k]=j[k]});
   d.learn=d.learn||{};if(j.learn&&j.learn.week)d.learn.week=j.learn.week;
   if(j.updated)d.updated=String(j.updated).replace(" ","T");
   var c=j.config||{};["profile","company","health","loc","music","workdl","digest"].forEach(function(k){if(c[k]!==undefined)d[k]=c[k]});

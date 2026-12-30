@@ -39,3 +39,8 @@
 @keyframes evsway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes evin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.evb-l,.evh-d i,.ev{animation:none}.evp i{transition:none}}
+.guest main,.guest nav,.guest #foot{display:none}
+.guest1 .ev-x{display:none}
+.evl{max-width:480px;margin:0 auto;padding:28px 22px}
+.evg0{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:linear-gradient(180deg,var(--tet-red),var(--tet-deep));color:var(--tet-gold)}
+.evg0 i{font-style:normal;font-size:44px}.evg0 b{font-size:20px}.evg0 span{font-size:14px;color:#ffe9b8}
